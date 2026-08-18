@@ -1,0 +1,303 @@
+---
+const nome = "Rute Rocha";
+const titulo = "Desenvolvedor de Software e Web Designer";
+const imagemDestaqueAmostra = "https://media.discordapp.net/attachments/1298487714349322372/1539373701621874798/IMG_1651.png?ex=6a8614fa&is=6a84c37a&hm=52ce2432511dca31799b389d60a4a1aef23d8a4b7cd65dca06251cf0beb5631e&animated=true"; 
+---
+
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfólio | {nome}</title>
+    <style>
+      :root {
+        --bg-color: #0c0205; /* Fundo super escuro */
+        --card-bg: rgba(26, 6, 12, 0.7); /* Fundo do card semi-transparente */
+        --border-color: #2e0915; /* Borda sutil fúcsia */
+        --text-color: #f1e1e6; /* Texto claro */
+        --accent-pink: #ff007f; /* Fúcsia Neon principal */
+        --accent-pink-dark: #cc0066; /* Fúcsia Neon secundário */
+        --text-muted: #8b6b7a; /* Texto escurecido */
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+.card-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-project {
+  color: var(--accent-pink);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn-project:hover {
+  text-decoration: underline;
+}
+
+      body {
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 4rem 2rem;
+        letter-spacing: 0.02em;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 5rem;
+      }
+
+      header h1 {
+        font-size: 3rem;
+        color: var(--accent-pink);
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+        text-shadow: 0 0 15px var(--accent-pink);
+      }
+
+      header p {
+        font-size: 1.3rem;
+        color: var(--text-muted);
+        font-weight: 500;
+        text-transform: uppercase;
+      }
+
+      .main-showcase {
+        position: relative;
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem;
+      }
+
+      .main-image {
+        width: 100%;
+        max-height: 400px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        filter: hue-rotate(300deg) saturate(200%); /* Filtro para aplicar fúcsia */
+      }
+
+      .main-title {
+        font-size: 2.5rem;
+        color: var(--accent-pink);
+        text-transform: uppercase;
+        text-align: center;
+        margin-bottom: 0.5rem;
+        letter-spacing: 0.1em;
+        text-shadow: 0 0 10px var(--accent-pink);
+      }
+
+      .main-subtitle {
+        color: var(--text-muted);
+        text-transform: uppercase;
+        margin-bottom: 2rem;
+        letter-spacing: 0.05em;
+      }
+
+      .contact-items {
+        display: flex;
+        gap: 1.5rem;
+        margin-top: 1rem;
+      }
+
+      .contact-item {
+        background-color: var(--accent-pink-dark);
+        border-radius: 30px;
+        padding: 0.5rem 1.2rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: white;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+        color: #f0f6fc;
+        margin-bottom: 2rem;
+        text-transform: uppercase;
+        text-align: center;
+        letter-spacing: 0.05em;
+        position: relative;
+      }
+
+      .section-title::after {
+        content: '';
+        display: block;
+        width: 60px;
+        height: 3px;
+        background-color: var(--accent-pink);
+        margin: 1rem auto;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 5rem;
+      }
+
+      .card {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 2rem;
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        text-align: center;
+      }
+
+	  .contact-item {
+		background-color: var(--accent-pink-dark);
+		border-radius: 30px;
+		padding: 0.5rem 1.2rem;
+		font-size: 0.9rem;
+		font-weight: 600;
+		color: white;
+		text-transform: uppercase;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		text-decoration: none; /* Remove underline from links */
+		transition: opacity 0.2s ease, transform 0.2s ease; /* Smooth transition for hover effects */
+	  }
+
+	  .contact-item:hover {
+		opacity: 0.85; /* Slightly fade on hover */
+		transform: scale(1.03); /* Slightly lift on hover */
+	  }
+
+      .card:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent-pink);
+        box-shadow: 0 0 20px rgba(255, 0, 127, 0.2);
+      }
+
+      .card h3 {
+        color: #f0f6fc;
+        font-size: 1.5rem;
+        margin-bottom: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .card p {
+        color: var(--text-muted);
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+      }
+
+      .tag {
+        display: inline-block;
+        background-color: rgba(255, 0, 127, 0.1);
+        border: 1px solid var(--accent-pink);
+        color: var(--accent-pink);
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        text-shadow: 0 0 5px var(--accent-pink);
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Cabeçalho -->
+    <header>
+      <h1>{nome}</h1>
+      <p>{titulo}</p>
+    </header>
+
+    <!-- Área de Destaque Principal -->
+    <div class="main-showcase">
+      <!-- Imagem de Destaque com filtro para aplicar a cor Fúcsia -->
+      <img src={imagemDestaqueAmostra} alt="Arte de Exemplo (Adicione sua imagem real)" class="main-image" />
+      <h2 class="main-title">Apresentação</h2>
+      <p class="main-subtitle">Portfolio & Perfil Digital</p>
+      
+      <div class="contact-items">
+		<a href="https://www.instagram.com/okay.rutth?igsh=anN5bGQwdWZ3YW1q&utm_source=qr" target="_blank" class="contact-item">Insta: @okay.rutth</a>
+        <a href="https://discord.gg/63wNYQuKk" target="_blank" class="contact-item">Discord: Hryzxxxx</a>
+        <div class="contact-item">Dev.RuteRocha</div>
+      </div>
+    </div>
+
+<!-- Seção de Software -->
+<h2 class="section-title">🖥️ Desenvolvimento</h2>
+
+<div class="grid">
+  <div class="card">
+    <h3>Automação &amp; Scripts</h3>
+    <p>Criação de bots e comandos personalizados para plataformas digitais e gerenciamento.</p>
+
+    <div class="card-footer">
+      <span class="tag">Node.js / Lua</span>
+      <a
+        href="https://github.com/Debgxr/myzxx"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-project"
+      >
+        Ver Código
+      </a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Sistemas Web</h3>
+    <p>Desenvolvimento estruturado para aplicações e tratamento de dados.</p>
+
+    <div class="card-footer">
+      <span class="tag">Backend</span>
+      <a
+        href="https://github.com/Debgxr/bot-IA"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-project"
+      >
+        Ver Projeto
+      </a>
+    </div>
+  </div>
+</div>
+
+    <!-- Seção de Design -->
+    <h2 class="section-title">🎨 Web Designer</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Layout de Interfaces</h3>
+        <p>Criação de layouts modernos e otimizados para perfis e marcas digitais.</p>
+        <span class="tag">UI Design</span>
+      </div>
+
+      <div class="card">
+        <h3>Gráficos & Edição</h3>
+        <p>Projetos gráficos, edição estética e identidade visual para presença online.</p>
+        <span class="tag">Design Gráfico</span>
+      </div>
+    </div>
+
+  </body>
+</html>
